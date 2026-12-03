@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c58">
+  <title>시험 진행 안내</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102c58;
+      --navy-2: #173f78;
+      --blue: #2265d5;
+      --blue-soft: #eaf2ff;
+      --ink: #16243a;
+      --muted: #64748b;
+      --line: #dce5f0;
+      --paper: #ffffff;
+      --canvas: #edf2f8;
+      --green: #087f5b;
+      --amber: #9a5b00;
+      --red: #b42318;
+      font-family: Pretendard, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding: clamp(14px, 2.5vw, 38px);
+    }
+    button, input { font: inherit; }
+    .screen {
+      width: min(100%, 1720px);
+      min-height: min(92vh, 940px);
+      background: var(--paper);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(16, 44, 88, .14);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 18px clamp(24px, 4vw, 64px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 13px; background: rgba(255,255,255,.13); font-size: 21px;
+    }
+    .brand-name { font-size: 15px; font-weight: 750; letter-spacing: .12em; }
+    .brand-sub { font-size: 13px; opacity: .72; margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .live-chip {
+      display: flex; align-items: center; gap: 9px; padding: 10px 15px;
+      border: 1px solid rgba(255,255,255,.2); border-radius: 999px;
+      color: #e8f1ff; font-size: 14px; font-weight: 700; white-space: nowrap;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #68e0b2; box-shadow: 0 0 0 4px rgba(104,224,178,.16); }
+    .icon-button {
+      border: 1px solid rgba(255,255,255,.24); color: white; background: transparent;
+      border-radius: 12px; min-height: 44px; padding: 0 15px; cursor: pointer;
+      font-size: 14px; font-weight: 700;
+    }
+    .icon-button:hover { background: rgba(255,255,255,.12); }
+    main {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, .85fr);
+      gap: clamp(28px, 5vw, 78px); padding: clamp(24px, 3vw, 44px) clamp(28px, 5vw, 78px);
+      align-items: center;
+    }
+    .eyebrow { color: var(--blue); font-weight: 800; letter-spacing: .12em; font-size: 14px; }
+    h1 { margin: 15px 0 10px; color: var(--navy); font-size: clamp(36px, 5vw, 68px); letter-spacing: -.055em; line-height: 1.1; }
+    .exam-title { margin: 0; color: #44546a; font-weight: 650; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.4; }
+    .session-line { margin-top: 13px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 17px; font-weight: 650; }
+    .session-pill { background: var(--blue-soft); color: var(--blue); border-radius: 999px; padding: 7px 12px; font-size: 14px; }
+    .clock-card {
+      margin-top: clamp(22px, 3vw, 38px); padding: clamp(20px, 2.5vw, 32px);
+      border-radius: 22px; background: linear-gradient(135deg, #f1f6ff 0%, #eaf2ff 100%);
+      border: 1px solid #d9e7ff;
+    }
+    .clock-label { color: #466182; font-size: 15px; font-weight: 750; }
+    .clock { margin-top: 5px; color: var(--navy); font-size: clamp(56px, 8.4vw, 112px); font-variant-numeric: tabular-nums; font-weight: 780; letter-spacing: -.065em; line-height: 1.08; }
+    .date-line { margin-top: 9px; color: #566b87; font-size: clamp(16px, 1.6vw, 21px); font-weight: 600; }
+    .schedule {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px;
+      margin-top: 25px; padding-top: 22px; border-top: 1px solid #d2e0f4;
+    }
+    .schedule-label { display: block; color: var(--muted); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .schedule-time { color: var(--navy); font-size: clamp(19px, 2vw, 25px); font-weight: 780; font-variant-numeric: tabular-nums; }
+    .schedule-arrow { color: #8ba4c4; font-size: 20px; }
+    .countdown-card {
+      background: var(--navy); color: white; border-radius: 22px; padding: clamp(22px, 2.5vw, 34px);
+      box-shadow: 0 16px 32px rgba(16,44,88,.16);
+    }
+    .status-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .status-caption { font-size: 15px; font-weight: 700; color: #c6d7f0; }
+    .status-badge { border-radius: 999px; padding: 8px 12px; background: rgba(104,224,178,.15); color: #8af0c9; font-size: 14px; font-weight: 800; white-space: nowrap; }
+    .status-badge.waiting { background: rgba(255,205,112,.15); color: #ffd47e; }
+    .status-badge.ended { background: rgba(255,255,255,.13); color: #d6e1ef; }
+    .countdown { margin: 17px 0 7px; font-size: clamp(37px, 4.6vw, 58px); line-height: 1.05; font-weight: 780; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .countdown-note { color: #c6d7f0; font-size: 15px; line-height: 1.55; }
+    .rule-card { margin-top: 22px; border: 1px solid var(--line); border-radius: 22px; padding: clamp(20px, 2.5vw, 30px); }
+    .rule-heading { display: flex; align-items: center; gap: 11px; color: var(--navy); font-weight: 800; font-size: 20px; }
+    .rule-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: #fff3dc; color: var(--amber); font-size: 17px; }
+    ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+    li { display: grid; grid-template-columns: 8px 1fr; gap: 12px; color: #42536b; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.5; font-weight: 550; }
+    li::before { content: ""; width: 7px; height: 7px; margin-top: .58em; border-radius: 50%; background: var(--blue); }
+    .notice { margin-top: 14px; padding: 11px 13px; background: #f5f8fc; border-radius: 12px; color: #586b84; font-size: 14px; line-height: 1.5; }
+    footer { border-top: 1px solid #edf1f6; padding: 12px clamp(24px, 4vw, 64px); display: flex; justify-content: space-between; gap: 16px; color: #738198; font-size: 13px; }
+    footer strong { color: #52647d; font-weight: 700; }
+    dialog { border: 0; border-radius: 20px; padding: 0; width: min(92vw, 520px); box-shadow: 0 30px 100px rgba(8,28,58,.35); color: var(--ink); }
+    dialog::backdrop { background: rgba(9,25,48,.56); backdrop-filter: blur(3px); }
+    .dialog-inner { padding: 28px; }
+    .dialog-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 21px; }
+    .dialog-head h2 { margin: 0; color: var(--navy); font-size: 23px; }
+    .dialog-head p { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .close-button { border: 0; background: #f0f4f8; width: 38px; height: 38px; border-radius: 11px; font-size: 20px; color: #53657e; cursor: pointer; }
+    .field { display: grid; gap: 8px; margin-top: 16px; }
+    .field label { font-size: 14px; color: #3c4f68; font-weight: 750; }
+    .field input { width: 100%; border: 1px solid #cbd6e4; border-radius: 10px; min-height: 46px; padding: 0 12px; color: var(--ink); background: white; }
+    .field input:focus { outline: 3px solid #dbe9ff; border-color: var(--blue); }
+    .dialog-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 25px; }
+    .dialog-actions button { min-height: 45px; border-radius: 10px; padding: 0 15px; font-weight: 750; cursor: pointer; }
+    .reset-button { color: #52647d; border: 1px solid #d5deea; background: white; }
+    .save-button { color: white; border: 1px solid var(--blue); background: var(--blue); }
+    @media (max-width: 880px) {
+      body { display: block; padding: 0; }
+      .screen { width: 100%; min-height: 100vh; border-radius: 0; }
+      main { grid-template-columns: 1fr; gap: 24px; padding: 34px 26px; }
+      .countdown-card { order: 0; }
+      .left-column { order: 1; }
+      .right-column { order: 2; }
+      .clock { font-size: clamp(60px, 17vw, 100px); }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .topbar { padding: 15px 18px; }
+      .brand-mark { display: none; }
+      .brand-name { font-size: 12px; }
+      .brand-sub { font-size: 12px; }
+      .live-chip { padding: 9px 11px; font-size: 12px; }
+      .icon-button { width: 44px; overflow: hidden; white-space: nowrap; padding: 0 12px; font-size: 0; }
+      .icon-button::before { content: "⚙"; font-size: 17px; }
+      .schedule { gap: 8px; }
+      .schedule-label { font-size: 12px; }
+    }
+    @media (display-mode: fullscreen) {
+      body { padding: 0; }
+      .screen { width: 100%; min-height: 100vh; border-radius: 0; }
+    }
+    :fullscreen body { padding: 0; }
+    :fullscreen .screen { width: 100vw; min-height: 100vh; border-radius: 0; }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div><div class="brand-name">EXAM NOTICE</div><div class="brand-sub">시험 진행 안내</div></div>
+      </div>
+      <div class="top-actions">
+        <div class="live-chip" aria-label="실시간 시각"><span class="live-dot"></span><span>실시간 안내</span></div>
+        <button class="icon-button" id="editButton" type="button" aria-label="시험 정보 수정">내용 수정</button>
+        <button class="icon-button" id="fullscreenButton" type="button">전체 화면</button>
+      </div>
+    </header>
+    <main>
+      <section class="left-column" aria-labelledby="pageTitle">
+        <div class="eyebrow">EXAM IN PROGRESS</div>
+        <h1 id="pageTitle">시험 안내</h1>
+        <p class="exam-title" id="examTitle">2026학년도 2학기 종합시험</p>
+        <div class="session-line"><span class="session-pill" id="sessionName">제1교시</span><span id="roomName">시험실 공통 안내</span></div>
+        <div class="clock-card">
+          <div class="clock-label">현재 시각 · 대한민국 표준시</div>
+          <div class="clock" id="clock" role="timer" aria-live="off">--:--:--</div>
+          <div class="date-line" id="dateLine">날짜 확인 중</div>
+          <div class="schedule">
+            <div><span class="schedule-label">시험 시작</span><span class="schedule-time" id="startTime">--:--</span></div>
+            <span class="schedule-arrow" aria-hidden="true">—</span>
+            <div><span class="schedule-label">시험 종료</span><span class="schedule-time" id="endTime">--:--</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="right-column" aria-label="시험 진행 및 유의사항">
+        <div class="countdown-card" aria-live="polite">
+          <div class="status-row"><span class="status-caption" id="statusCaption">시험 상태</span><span class="status-badge" id="statusBadge">시간 확인 중</span></div>
+          <div class="countdown" id="countdown">--:--:--</div>
+          <div class="countdown-note" id="countdownNote">시험 일정에 맞춰 남은 시간이 자동으로 표시됩니다.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-heading"><span class="rule-icon" aria-hidden="true">!</span><span>시험 유의사항</span></div>
+          <ul>
+            <li>시험 시작 전 신분증과 필기구를 준비하고 답안지의 이름·수험번호를 확인해 주세요.</li>
+            <li>휴대전화와 스마트 기기는 전원을 끈 뒤 가방에 보관해 주세요.</li>
+            <li>시험 중 문의가 있으면 자리에서 손을 들어 감독관에게 알려 주세요.</li>
+            <li>시험 종료 안내 후 답안지를 제출하고 감독관의 안내에 따라 이동해 주세요.</li>
+          </ul>
+          <div class="notice">시험 일정이나 유의사항이 다르면 오른쪽 위 <strong>내용 수정</strong>에서 정보를 바꿔 주세요. 예시 일정은 소스 파일에서 바꿀 수 있습니다.</div>
+        </div>
+      </section>
+    </main>
+    <footer><span><strong>안내 방송과 감독관의 지시를 우선으로 따라 주세요.</strong></span><span>표시 시각: 대한민국 표준시 (KST, UTC+9)</span></footer>
+  </div>
+
+  <dialog id="settingsDialog" aria-labelledby="dialogTitle">
+    <form class="dialog-inner" id="settingsForm">
+      <div class="dialog-head">
+        <div><h2 id="dialogTitle">시험 정보 수정</h2><p>저장하면 이 화면에 바로 반영됩니다. 새로고침하면 소스의 기본값으로 돌아갑니다.</p></div>
+        <button class="close-button" type="button" id="closeDialog" aria-label="닫기">×</button>
+      </div>
+      <div class="field"><label for="examInput">시험명</label><input id="examInput" maxlength="60" required></div>
+      <div class="field"><label for="sessionInput">교시 또는 구분</label><input id="sessionInput" maxlength="30" required></div>
+      <div class="field"><label for="startInput">시험 시작 (대한민국 표준시)</label><input id="startInput" type="datetime-local" required></div>
+      <div class="field"><label for="endInput">시험 종료 (대한민국 표준시)</label><input id="endInput" type="datetime-local" required></div>
+      <div class="dialog-actions"><button class="reset-button" type="button" id="resetButton">예시 일정으로 되돌리기</button><button class="save-button" type="submit">저장</button></div>
+    </form>
+  </dialog>
+  <script>
+    (() => {
+      const defaults = { title: '2026학년도 2학기 종합시험', session: '제1교시', start: '2026-12-03T09:30', end: '2026-12-03T11:30' };
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        clock: $('clock'), dateLine: $('dateLine'), examTitle: $('examTitle'), sessionName: $('sessionName'),
+        startTime: $('startTime'), endTime: $('endTime'), statusCaption: $('statusCaption'),
+        statusBadge: $('statusBadge'), countdown: $('countdown'), countdownNote: $('countdownNote'),
+        dialog: $('settingsDialog'), form: $('settingsForm'), examInput: $('examInput'), sessionInput: $('sessionInput'),
+        startInput: $('startInput'), endInput: $('endInput')
+      };
+      let settings = { ...defaults };
+      function parseKst(value) { return new Date(value + ':00+09:00'); }
+      function kstParts(date, options) { return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', ...options }).format(date); }
+      function toInputKst(date) {
+        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(date);
+        const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+        return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+      }
+      function setContent() {
+        els.examTitle.textContent = settings.title;
+        els.sessionName.textContent = settings.session;
+        els.startTime.textContent = kstParts(parseKst(settings.start), { hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+        els.endTime.textContent = kstParts(parseKst(settings.end), { hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+      }
+      function durationText(ms) {
+        const seconds = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
+        const d = Math.floor(h / 24), remH = h % 24;
+        return d > 0 ? `${d}일 ${String(remH).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      }
+      function tick() {
+        const now = new Date(), start = parseKst(settings.start), end = parseKst(settings.end);
+        els.clock.textContent = kstParts(now, { hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' });
+        els.dateLine.textContent = kstParts(now, { year:'numeric', month:'long', day:'numeric', weekday:'long' });
+        els.statusBadge.className = 'status-badge';
+        if (now < start) {
+          els.statusCaption.textContent = '시험 시작까지';
+          els.statusBadge.textContent = '시작 전'; els.statusBadge.classList.add('waiting');
+          els.countdown.textContent = durationText(start - now);
+          els.countdownNote.textContent = `${kstParts(start, { month:'long', day:'numeric', weekday:'short' })} 시험 시작 예정`;
+        } else if (now < end) {
+          els.statusCaption.textContent = '시험 종료까지';
+          els.statusBadge.textContent = '시험 진행 중';
+          els.countdown.textContent = durationText(end - now);
+          els.countdownNote.textContent = '남은 시간입니다. 종료 시각에 맞춰 안내해 주세요.';
+        } else {
+          els.statusCaption.textContent = '시험 상태';
+          els.statusBadge.textContent = '시험 종료'; els.statusBadge.classList.add('ended');
+          els.countdown.textContent = '시험 종료';
+          els.countdownNote.textContent = '감독관의 안내에 따라 답안지를 제출해 주세요.';
+        }
+      }
+      function openSettings() {
+        els.examInput.value = settings.title; els.sessionInput.value = settings.session;
+        els.startInput.value = settings.start; els.endInput.value = settings.end;
+        els.dialog.showModal();
+      }
+      $('editButton').addEventListener('click', openSettings);
+      $('closeDialog').addEventListener('click', () => els.dialog.close());
+      els.dialog.addEventListener('click', (event) => { if (event.target === els.dialog) els.dialog.close(); });
+      els.form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const start = parseKst(els.startInput.value), end = parseKst(els.endInput.value);
+        if (!(end > start)) { els.endInput.setCustomValidity('종료 시각은 시작 시각보다 늦어야 합니다.'); els.endInput.reportValidity(); els.endInput.setCustomValidity(''); return; }
+        settings = { title: els.examInput.value.trim(), session: els.sessionInput.value.trim(), start: els.startInput.value, end: els.endInput.value };
+        setContent(); tick(); els.dialog.close();
+      });
+      $('resetButton').addEventListener('click', () => {
+        settings = { ...defaults }; setContent(); tick(); openSettings();
+      });
+      $('fullscreenButton').addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch { /* Full screen can be blocked by the browser; use its F11 shortcut. */ }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        $('fullscreenButton').textContent = document.fullscreenElement ? '전체 화면 종료' : '전체 화면';
+      });
+      setContent(); tick(); setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
