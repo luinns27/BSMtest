@@ -184,29 +184,57 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">✦</div>
-        <div><div class="brand-name">EXAM NOTICE</div><div class="brand-sub">시험 진행 안내</div></div>
+        <div>
+          <div class="brand-name">EXAM NOTICE</div>
+          <div class="brand-sub">시험 진행 안내</div>
+        </div>
       </div>
-      <div class="exam-meta" aria-label="과목 정보">
-        <div class="meta-box"><span class="meta-label">과목코드 :</span><strong class="meta-value" id="courseCode">0000</strong></div>
-        <div class="meta-box"><span class="meta-label">담당교수 :</span><strong class="meta-value" id="professor">000</strong></div>
-      </div>
+
       <div class="top-actions">
-        <div class="live-chip" aria-label="실시간 시각"><span class="live-dot"></span><span>실시간 안내</span></div>
+        <div class="live-chip" aria-label="실시간 시각">
+          <span class="live-dot"></span><span>실시간 안내</span>
+        </div>
         <button class="icon-button" id="editButton" type="button" aria-label="시험 정보 수정">내용 수정</button>
         <button class="icon-button" id="fullscreenButton" type="button">전체 화면</button>
       </div>
     </header>
+
     <main>
       <section class="clock-card" aria-label="현재 시각과 시험 일정">
         <div class="clock-label">현재 시각</div>
         <div class="clock" id="clock" role="timer" aria-live="off">--:--:--</div>
         <div class="date-line" id="dateLine">날짜 확인 중</div>
+
         <div class="schedule">
-          <div><span class="schedule-label">시험 시작</span><span class="schedule-time" id="startTime">--:--</span></div>
+          <div>
+            <span class="schedule-label">시험 시작</span>
+            <span class="schedule-time" id="startTime">--:--</span>
+          </div>
           <span class="schedule-arrow" aria-hidden="true">—</span>
-          <div><span class="schedule-label">퇴실 가능 시간</span><span class="schedule-time" id="exitTime">--:--</span></div>
+          <div>
+            <span class="schedule-label">퇴실 가능 시간</span>
+            <span class="schedule-time" id="exitTime">--:--</span>
+          </div>
           <span class="schedule-arrow" aria-hidden="true">—</span>
-          <div><span class="schedule-label">시험 종료</span><span class="schedule-time" id="endTime">--:--</span></div>
+          <div>
+            <span class="schedule-label">시험 종료</span>
+            <span class="schedule-time" id="endTime">--:--</span>
+          </div>
+        </div>
+
+        <div
+          class="exam-meta"
+          aria-label="과목 정보"
+          style="justify-content:center; flex-wrap:wrap; margin-top:18px; padding-top:18px; border-top:1px solid #d2e0f4;"
+        >
+          <div class="meta-box">
+            <span class="meta-label">과목코드 :</span>
+            <strong class="meta-value" id="courseCode">0000</strong>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">담당교수 :</span>
+            <strong class="meta-value" id="professor">000</strong>
+          </div>
         </div>
       </section>
       <section class="rule-card" aria-label="시험 유의사항">
@@ -219,7 +247,9 @@
           <li>모자, 마스크, 후드(티, 잠바, 외투 포함), 무릎 담요(외투 포함)는 금지합니다.</li>
           <li>귀를 가리는 행위, 귀에 손을 대거나 턱을 괴는 행위, 팔을 책상 아래로 내리는 행위는 금지합니다.</li>
           <li>부정행위로 의심될 경우 소지품 확인, 자리 이동, 예비고사실 이동을 시행할 수 있습니다.</li>
-          <li class="important-rule"><span>감독자의 정당한 요구에 불응할 시 부정행위 여부와 관계 없이 부정행위로 간주합니다.</span></li>
+          <li>모든 인적사항은 볼펜으로 작성되어야 합니다.</li>
+          <li class="important-rule"><span>감독 확인 서명이 없는 시험지는 응시 무효 처리되니, 서명이 되어 있지 않다면 감독관에게 문의하세요.</span></li>
+          <li class="important-rule"><span>감독관의 정당한 요구에 불응할 시 부정행위 여부와 관계 없이 부정행위로 간주합니다.</span></li>
         </ul>
       </section>
     </main>
