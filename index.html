@@ -59,6 +59,10 @@
     }
     .brand-name { font-size: 15px; font-weight: 750; letter-spacing: .12em; }
     .brand-sub { font-size: 13px; opacity: .72; margin-top: 2px; }
+    .exam-meta { display: flex; align-items: center; gap: 10px; }
+    .meta-box { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 11px; background: #fff; color: var(--navy); white-space: nowrap; }
+    .meta-label { font-size: 14px; font-weight: 650; }
+    .meta-value { font-size: 15px; font-weight: 800; }
     .top-actions { display: flex; align-items: center; gap: 10px; }
     .live-chip {
       display: flex; align-items: center; gap: 9px; padding: 10px 15px;
@@ -99,9 +103,10 @@
     ul { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 16px; }
     li { display: grid; grid-template-columns: 8px 1fr; gap: 13px; color: #42536b; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; font-weight: 550; text-align: left; }
     li::before { content: ""; width: 7px; height: 7px; margin-top: .62em; border-radius: 50%; background: var(--blue); }
+    li.important-rule, li.important-rule span { color: var(--blue); font-weight: 800; }
     footer { border-top: 1px solid #edf1f6; padding: 12px clamp(24px, 4vw, 64px); display: flex; justify-content: space-between; gap: 16px; color: #738198; font-size: 13px; }
     footer strong { color: #52647d; font-weight: 700; }
-    dialog { border: 0; border-radius: 20px; padding: 0; width: min(92vw, 520px); box-shadow: 0 30px 100px rgba(8,28,58,.35); color: var(--ink); }
+    dialog { border: 0; border-radius: 20px; padding: 0; width: min(92vw, 520px); max-height: 90vh; overflow: auto; box-shadow: 0 30px 100px rgba(8,28,58,.35); color: var(--ink); }
     dialog::backdrop { background: rgba(9,25,48,.56); backdrop-filter: blur(3px); }
     .dialog-inner { padding: 28px; }
     .dialog-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 21px; }
@@ -119,6 +124,8 @@
     @media (max-width: 880px) {
       body { display: block; padding: 0; }
       .screen { width: 100%; min-height: 100vh; border-radius: 0; }
+      .topbar { flex-wrap: wrap; }
+      .exam-meta { order: 3; width: 100%; }
       main { gap: 20px; padding: 24px 20px; }
       .rule-card { flex: initial; }
       .clock { font-size: clamp(58px, 15vw, 92px); }
@@ -132,7 +139,7 @@
       .live-chip { padding: 9px 11px; font-size: 12px; }
       .icon-button { width: 44px; overflow: hidden; white-space: nowrap; padding: 0 12px; font-size: 0; }
       .icon-button::before { content: "⚙"; font-size: 17px; }
-      .schedule { grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+      .schedule { grid-template-columns: 1fr; gap: 12px; }
       .schedule-arrow { display: none; }
       .schedule-label { font-size: 11px; }
       .schedule-time { font-size: 17px; }
@@ -152,6 +159,10 @@
         <div class="brand-mark" aria-hidden="true">✦</div>
         <div><div class="brand-name">EXAM NOTICE</div><div class="brand-sub">시험 진행 안내</div></div>
       </div>
+      <div class="exam-meta" aria-label="과목 정보">
+        <div class="meta-box"><span class="meta-label">과목코드 :</span><strong class="meta-value" id="courseCode">0000</strong></div>
+        <div class="meta-box"><span class="meta-label">담당교수 :</span><strong class="meta-value" id="professor">000</strong></div>
+      </div>
       <div class="top-actions">
         <div class="live-chip" aria-label="실시간 시각"><span class="live-dot"></span><span>실시간 안내</span></div>
         <button class="icon-button" id="editButton" type="button" aria-label="시험 정보 수정">내용 수정</button>
@@ -160,7 +171,7 @@
     </header>
     <main>
       <section class="clock-card" aria-label="현재 시각과 시험 일정">
-        <div class="clock-label">현재 시각 · 대한민국 표준시</div>
+        <div class="clock-label">현재 시각</div>
         <div class="clock" id="clock" role="timer" aria-live="off">--:--:--</div>
         <div class="date-line" id="dateLine">날짜 확인 중</div>
         <div class="schedule">
@@ -175,14 +186,16 @@
         <p class="exam-title" id="examTitle">2026학년도 2학기 종합시험</p>
         <div class="rule-heading"><span class="rule-icon" aria-hidden="true">!</span><span>시험 유의사항</span></div>
         <ul>
-          <li>시험 시작 전 신분증과 필기구를 준비하고 답안지의 이름·수험번호를 확인해 주세요.</li>
-          <li>휴대전화와 스마트 기기는 전원을 끈 뒤 가방에 보관해 주세요.</li>
-          <li>시험 중 문의가 있으면 자리에서 손을 들어 감독관에게 알려 주세요.</li>
-          <li>시험 종료 안내 후 답안지를 제출하고 감독관의 안내에 따라 이동해 주세요.</li>
+          <li>시험 시작 전 모든 전자기기 및 아날로그 시계는 전원을 끄고 가방에 넣어 지정 장소로 제출, 휴대폰은 이름이 작성된 스티커를 부착하여 제출 해 주세요.</li>
+          <li>실물 신분증(모바일 신분증은 인정되지 않습니다.), 필기구 외 모든 소지품은 휴대가 금지되어 있습니다.</li>
+          <li>전자기기의 소지는 사용 여부, 전원 On/Off 여부와 관계 없이 부정행위로 간주합니다.</li>
+          <li>모자, 마스크, 후드(티, 잠바, 외투 포함), 무릎 담요(외투 포함)는 금지합니다.</li>
+          <li>귀를 가리는 행위, 귀에 손을 대거나 턱을 괴는 행위, 팔을 책상 아래로 내리는 행위는 금지합니다.</li>
+          <li>부정행위로 의심될 경우 소지품 확인, 자리 이동, 예비고사실 이동을 시행할 수 있습니다.</li>
+          <li class="important-rule"><span>감독자의 정당한 요구에 불응할 시 부정행위 여부와 관계 없이 부정행위로 간주합니다.</span></li>
         </ul>
       </section>
     </main>
-    <footer><span><strong>안내 방송과 감독관의 지시를 우선으로 따라 주세요.</strong></span><span>표시 시각: 대한민국 표준시 (KST, UTC+9)</span></footer>
   </div>
 
   <dialog id="settingsDialog" aria-labelledby="dialogTitle">
@@ -192,8 +205,11 @@
         <button class="close-button" type="button" id="closeDialog" aria-label="닫기">×</button>
       </div>
       <div class="field"><label for="examInput">시험명</label><input id="examInput" maxlength="60" required></div>
+      <div class="field"><label for="courseCodeInput">과목코드</label><input id="courseCodeInput" maxlength="30" required></div>
+      <div class="field"><label for="professorInput">담당교수</label><input id="professorInput" maxlength="40" required></div>
       <div class="field"><label for="startInput">시험 시작 (대한민국 표준시)</label><input id="startInput" type="datetime-local" required></div>
-      <div class="field"><label for="exitInput">퇴실 가능 시간 (대한민국 표준시)</label><input id="exitInput" type="datetime-local" required></div>
+      <div class="field"><label for="exitStartInput">퇴실 가능 시작 시각 (대한민국 표준시)</label><input id="exitStartInput" type="datetime-local" required></div>
+      <div class="field"><label for="exitEndInput">퇴실 가능 종료 시각 (대한민국 표준시)</label><input id="exitEndInput" type="datetime-local" required></div>
       <div class="field"><label for="endInput">시험 종료 (대한민국 표준시)</label><input id="endInput" type="datetime-local" required></div>
       <div class="dialog-actions"><button class="reset-button" type="button" id="resetButton">예시 정보로 되돌리기</button><button class="save-button" type="submit">저장</button></div>
     </form>
@@ -201,28 +217,38 @@
   <script>
     (() => {
       const defaults = {
-        title: '2026학년도 2학기 종합시험',
-        start: '2026-12-03T09:30',
-        exit: '2026-12-03T10:30',
-        end: '2026-12-03T11:30'
+        title: '2026학년도 2학기 BSM 수학 2',
+        courseCode: '0000',
+        professor: '000',
+        start: '2026-12-16T17:10',
+        exit: '2026-12-16T18:00~2026-12-16T18:15',
+        end: '2026-12-16T18:20'
       };
       const $ = (id) => document.getElementById(id);
       const els = {
         clock: $('clock'), dateLine: $('dateLine'), examTitle: $('examTitle'),
+        courseCode: $('courseCode'), professor: $('professor'),
         startTime: $('startTime'), exitTime: $('exitTime'), endTime: $('endTime'),
         dialog: $('settingsDialog'), form: $('settingsForm'), examInput: $('examInput'),
-        startInput: $('startInput'), exitInput: $('exitInput'), endInput: $('endInput')
+        courseCodeInput: $('courseCodeInput'), professorInput: $('professorInput'),
+        startInput: $('startInput'), exitStartInput: $('exitStartInput'), exitEndInput: $('exitEndInput'), endInput: $('endInput')
       };
       let settings = { ...defaults };
       function parseKst(value) { return new Date(value + ':00+09:00'); }
       function kstParts(date, options) {
         return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', ...options }).format(date);
       }
+      function displayTime(value) {
+        return kstParts(parseKst(value), { hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+      }
       function setContent() {
+        const [exitStart, exitEnd] = settings.exit.split('~');
         els.examTitle.textContent = settings.title;
-        els.startTime.textContent = kstParts(parseKst(settings.start), { hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
-        els.exitTime.textContent = kstParts(parseKst(settings.exit), { hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
-        els.endTime.textContent = kstParts(parseKst(settings.end), { hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+        els.courseCode.textContent = settings.courseCode;
+        els.professor.textContent = settings.professor;
+        els.startTime.textContent = displayTime(settings.start);
+        els.exitTime.textContent = `${displayTime(exitStart)} ~ ${displayTime(exitEnd)}`;
+        els.endTime.textContent = displayTime(settings.end);
       }
       function tick() {
         const now = new Date();
@@ -230,9 +256,13 @@
         els.dateLine.textContent = kstParts(now, { year:'numeric', month:'long', day:'numeric', weekday:'long' });
       }
       function openSettings() {
+        const [exitStart, exitEnd] = settings.exit.split('~');
         els.examInput.value = settings.title;
+        els.courseCodeInput.value = settings.courseCode;
+        els.professorInput.value = settings.professor;
         els.startInput.value = settings.start;
-        els.exitInput.value = settings.exit;
+        els.exitStartInput.value = exitStart;
+        els.exitEndInput.value = exitEnd;
         els.endInput.value = settings.end;
         els.dialog.showModal();
       }
@@ -242,18 +272,21 @@
       els.form.addEventListener('submit', (event) => {
         event.preventDefault();
         const start = parseKst(els.startInput.value);
-        const exit = parseKst(els.exitInput.value);
+        const exitStart = parseKst(els.exitStartInput.value);
+        const exitEnd = parseKst(els.exitEndInput.value);
         const end = parseKst(els.endInput.value);
-        if (!(start < exit && exit < end)) {
-          els.exitInput.setCustomValidity('퇴실 가능 시간은 시험 시작과 종료 사이여야 합니다.');
-          els.exitInput.reportValidity();
-          els.exitInput.setCustomValidity('');
+        if (!(start < exitStart && exitStart <= exitEnd && exitEnd < end)) {
+          els.exitEndInput.setCustomValidity('퇴실 가능 시간 범위는 시험 시작 후부터 시험 종료 전까지로 입력해 주세요.');
+          els.exitEndInput.reportValidity();
+          els.exitEndInput.setCustomValidity('');
           return;
         }
         settings = {
           title: els.examInput.value.trim(),
+          courseCode: els.courseCodeInput.value.trim(),
+          professor: els.professorInput.value.trim(),
           start: els.startInput.value,
-          exit: els.exitInput.value,
+          exit: `${els.exitStartInput.value}~${els.exitEndInput.value}`,
           end: els.endInput.value
         };
         setContent(); tick(); els.dialog.close();
