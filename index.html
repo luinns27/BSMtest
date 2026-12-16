@@ -117,6 +117,8 @@
     .field label { font-size: 14px; color: #3c4f68; font-weight: 750; }
     .field input { width: 100%; border: 1px solid #cbd6e4; border-radius: 10px; min-height: 46px; padding: 0 12px; color: var(--ink); background: white; }
     .field input:focus { outline: 3px solid #dbe9ff; border-color: var(--blue); }
+    .exit-toggle { display: flex; align-items: center; gap: 8px; }
+    .field .exit-toggle input { width: auto; min-height: auto; }
     .dialog-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 25px; }
     .dialog-actions button { min-height: 45px; border-radius: 10px; padding: 0 15px; font-weight: 750; cursor: pointer; }
     .reset-button { color: #52647d; border: 1px solid #d5deea; background: white; }
@@ -212,8 +214,8 @@
           </div>
           <span class="schedule-arrow" aria-hidden="true">—</span>
           <div>
-            <span class="schedule-label">퇴실 가능 시간</span>
-            <span class="schedule-time" id="exitTime">--:--</span>
+            <span class="schedule-label" id="exitLabel">중도퇴실</span>
+            <span class="schedule-time" id="exitTime">불가</span>
           </div>
           <span class="schedule-arrow" aria-hidden="true">—</span>
           <div>
@@ -238,19 +240,15 @@
         </div>
       </section>
       <section class="rule-card" aria-label="시험 유의사항">
-        <p class="exam-title" id="examTitle">2026학년도 2학기 종합시험</p>
+        <p class="exam-title" id="examTitle">2026년 12월 18일(금) 시험 안내</p>
         <div class="rule-heading"><span class="rule-icon" aria-hidden="true">!</span><span>시험 유의사항</span></div>
         <ul>
-          <li>시험 시작 전 모든 전자기기는 전원을 끄고 가방에 넣어 지정 장소로 제출, 휴대폰은 이름이 작성된 스티커를 부착하여 제출 해 주세요.</li>
-          <li> 전자기기의 범위 : 단순 계산기와 아날로그 시계를 포함하여, 스마트폰, 스마트 안경, 스마트 워치, 스마트 반지, 태블릿, 이어폰, 전자 담배, 보조 배터리, 전자 사전, 전자식 화면표시가 있는 텀블러 및 모든 형태의 카메라.</li>
-          <li>실물 신분증(모바일 신분증은 인정되지 않습니다.), 필기구 외 모든 소지품은 휴대를 금지합니다.</li>
-          <li>전자기기의 소지는 사용 여부, 전원 On/Off 여부와 관계 없이 부정행위로 간주합니다.</li>
-          <li>모자, 마스크, 후드(티, 잠바, 외투 포함), 무릎 담요(외투 포함)는 금지합니다.</li>
-          <li>귀를 가리는 행위, 귀에 손을 대거나 턱을 괴는 행위, 팔을 책상 아래로 내리는 행위는 금지합니다.</li>
-          <li>부정행위로 의심될 경우 소지품 확인, 자리 이동, 예비고사실 이동을 시행할 수 있습니다.</li>
-          <li>모든 인적사항은 볼펜으로 작성되어야 합니다.</li>
-          <li class="important-rule"><span>감독 확인 서명이 없는 시험지는 응시 무효 처리되니, 서명이 되어 있지 않다면 반드시 감독관에게 문의하세요.</span></li>
-          <li class="important-rule"><span>감독관의 정당한 요구에 불응할 시 실제 부정행위 여부와 관계 없이 부정행위로 간주합니다.</span></li>
+          <li>휴대폰은 전원을 끄고 이름표를 붙인 후 제출합니다.</li>
+          <li>신분증과 볼펜, 연필, 지우개 등 필기도구만 책상 위에 둡니다. (필통, 지갑은 올려둘 수 없습니다.)</li>
+          <li>기타 전자기기(전원 끄기)를 포함한 모든 소지품은 가방에 넣고 지퍼를 닫아 옆자리에 보관합니다.</li>
+          <li>가방이 없는 경우 소지품을 앞으로 제출합니다.</li>
+          <li>마스크, 모자, 두꺼운 외투, 무릎담요는 착용할 수 없습니다. (후드티의 모자는 옷 안으로 넣습니다.)</li>
+          <li>부정행위로 의심될 경우 소지품 검사, 자리 이동, 예비고사실로의 이동 등의 조치를 할 수 있습니다.</li>
         </ul>
       </section>
     </main>
@@ -266,6 +264,7 @@
       <div class="field"><label for="courseCodeInput">과목코드</label><input id="courseCodeInput" maxlength="30" required></div>
       <div class="field"><label for="professorInput">담당교수</label><input id="professorInput" maxlength="40" required></div>
       <div class="field"><label for="startInput">시험 시작 (대한민국 표준시)</label><input id="startInput" type="datetime-local" required></div>
+      <div class="field"><label class="exit-toggle" for="noExitInput"><input id="noExitInput" type="checkbox"> 중도퇴실 불가</label></div>
       <div class="field"><label for="exitStartInput">퇴실 가능 시작 시각 (대한민국 표준시)</label><input id="exitStartInput" type="datetime-local" required></div>
       <div class="field"><label for="exitEndInput">퇴실 가능 종료 시각 (대한민국 표준시)</label><input id="exitEndInput" type="datetime-local" required></div>
       <div class="field"><label for="endInput">시험 종료 (대한민국 표준시)</label><input id="endInput" type="datetime-local" required></div>
@@ -275,21 +274,21 @@
   <script>
     (() => {
       const defaults = {
-        title: '2026학년도 2학기 BSM 수학 2',
+        title: '2026년 12월 18일(금) 시험 안내',
         courseCode: '0000',
         professor: '000',
-        start: '2026-12-16T17:10',
-        exit: '2026-12-16T18:00~2026-12-16T18:15',
-        end: '2026-12-16T18:20'
+        start: '2026-12-18T18:40',
+        exit: '',
+        end: '2026-12-18T19:50'
       };
       const $ = (id) => document.getElementById(id);
       const els = {
         clock: $('clock'), dateLine: $('dateLine'), examTitle: $('examTitle'),
         courseCode: $('courseCode'), professor: $('professor'),
-        startTime: $('startTime'), exitTime: $('exitTime'), endTime: $('endTime'),
+        startTime: $('startTime'), exitLabel: $('exitLabel'), exitTime: $('exitTime'), endTime: $('endTime'),
         dialog: $('settingsDialog'), form: $('settingsForm'), examInput: $('examInput'),
         courseCodeInput: $('courseCodeInput'), professorInput: $('professorInput'),
-        startInput: $('startInput'), exitStartInput: $('exitStartInput'), exitEndInput: $('exitEndInput'), endInput: $('endInput')
+        startInput: $('startInput'), noExitInput: $('noExitInput'), exitStartInput: $('exitStartInput'), exitEndInput: $('exitEndInput'), endInput: $('endInput')
       };
       let settings = { ...defaults };
       function parseKst(value) { return new Date(value + ':00+09:00'); }
@@ -305,7 +304,8 @@
         els.courseCode.textContent = settings.courseCode;
         els.professor.textContent = settings.professor;
         els.startTime.textContent = displayTime(settings.start);
-        els.exitTime.textContent = `${displayTime(exitStart)} ~ ${displayTime(exitEnd)}`;
+        els.exitLabel.textContent = settings.exit ? '퇴실 가능 시간' : '중도퇴실';
+        els.exitTime.textContent = settings.exit ? `${displayTime(exitStart)} ~ ${displayTime(exitEnd)}` : '불가';
         els.endTime.textContent = displayTime(settings.end);
       }
       function tick() {
@@ -313,14 +313,23 @@
         els.clock.textContent = kstParts(now, { hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' });
         els.dateLine.textContent = kstParts(now, { year:'numeric', month:'long', day:'numeric', weekday:'long' });
       }
+      function syncExitInputs() {
+        for (const input of [els.exitStartInput, els.exitEndInput]) {
+          input.disabled = els.noExitInput.checked;
+          input.required = !els.noExitInput.checked;
+        }
+      }
+      els.noExitInput.addEventListener('change', syncExitInputs);
       function openSettings() {
         const [exitStart, exitEnd] = settings.exit.split('~');
         els.examInput.value = settings.title;
         els.courseCodeInput.value = settings.courseCode;
         els.professorInput.value = settings.professor;
         els.startInput.value = settings.start;
-        els.exitStartInput.value = exitStart;
-        els.exitEndInput.value = exitEnd;
+        els.noExitInput.checked = !settings.exit;
+        syncExitInputs();
+        els.exitStartInput.value = exitStart || '';
+        els.exitEndInput.value = exitEnd || '';
         els.endInput.value = settings.end;
         els.dialog.showModal();
       }
@@ -333,7 +342,13 @@
         const exitStart = parseKst(els.exitStartInput.value);
         const exitEnd = parseKst(els.exitEndInput.value);
         const end = parseKst(els.endInput.value);
-        if (!(start < exitStart && exitStart <= exitEnd && exitEnd < end)) {
+        if (!(start < end)) {
+          els.endInput.setCustomValidity('시험 종료는 시작 이후로 입력해 주세요.');
+          els.endInput.reportValidity();
+          els.endInput.setCustomValidity('');
+          return;
+        }
+        if (!els.noExitInput.checked && !(start < exitStart && exitStart <= exitEnd && exitEnd < end)) {
           els.exitEndInput.setCustomValidity('퇴실 가능 시간 범위는 시험 시작 후부터 시험 종료 전까지로 입력해 주세요.');
           els.exitEndInput.reportValidity();
           els.exitEndInput.setCustomValidity('');
@@ -344,7 +359,7 @@
           courseCode: els.courseCodeInput.value.trim(),
           professor: els.professorInput.value.trim(),
           start: els.startInput.value,
-          exit: `${els.exitStartInput.value}~${els.exitEndInput.value}`,
+          exit: els.noExitInput.checked ? '' : `${els.exitStartInput.value}~${els.exitEndInput.value}`,
           end: els.endInput.value
         };
         setContent(); tick(); els.dialog.close();
